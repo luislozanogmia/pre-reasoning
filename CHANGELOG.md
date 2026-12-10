@@ -10,7 +10,7 @@
 - Preserves the former `pulse(form_text, response)` and `pulse_result(analysis, response)` signatures as compatibility aliases.
 
 - Fixes the V4 package loader so the 1M-parameter checkpoint is reconstructed with its exact architecture and loaded with strict tensor validation.
-- Routes the public `analyze_form()` and `pulse()` API through the loaded neural component instead of the accidental parser-only path.
+- Routes the public `analyze_form()` and `pulse()` calls through the loaded neural component instead of the accidental parser-only path.
 - Removes copied training-framework, optimizer, dataset, and checkpoint-management modules from the distribution; only the inference architecture remains.
 - Defines the product boundary explicitly: the calling AI interprets natural language and writes the structured form; the checkpoint executes learned structural operations; the adapter validates, binds, windows, restores names, and renders the trace for the AI's next forward pass.
 - Adds a model-decoded adapter: it binds submitted entities to learned placeholders, the checkpoint generates each required operation, and the adapter restores the original names from the generated result.
